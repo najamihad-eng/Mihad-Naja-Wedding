@@ -1075,17 +1075,26 @@ if ("IntersectionObserver" in window) {
 }
 
 
-// BACKGROUND MUSIC
+// BACKGROUND MUSIC — START ON FIRST TOUCH
 const music = document.getElementById("backgroundMusic");
 
 music.volume = 0.7;
 
-// Try to start music automatically.
-music.play().catch(() => {
-  // Some browsers, especially iPhone Safari,
-  // block music autoplay until the visitor interacts.
-});
+async function startWeddingMusic() {
+  if (!music.paused) return;
 
+  try {
+    await music.play();
+
+    document.removeEventListener("pointerdown", startWeddingMusic);
+    document.removeEventListener("keydown", startWeddingMusic);
+  } catch (error) {
+    console.log("Touch again to start the music.");
+  }
+}
+
+document.addEventListener("pointerdown", startWeddingMusic);
+document.addEventListener("keydown", startWeddingMusic);
 
 // TOUCH DECORATIONS
 const decorations = ["♡", "✿", "❀", "✧", "♥"];
