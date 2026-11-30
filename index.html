@@ -193,6 +193,7 @@ img {
   width: 100%;
   aspect-ratio: 3/4;
   object-fit: cover;
+  object-position: center;
   border-radius: 50%;
   border: 6px solid white;
   box-shadow: 0 12px 35px #645c4730;
@@ -287,18 +288,18 @@ img {
   background: #fffaf0;
   border-radius: 48% 48% 8px 8px;
   box-shadow: 0 12px 35px #26301f25;
+  overflow: hidden;
 }
 
 .story-image {
   width: 100%;
   aspect-ratio: 4/5;
-  max-height: 560px;
-  object-fit: contain;
+  display: block;
+  object-fit: cover;
   object-position: center;
-  background: var(--sage);
+  background: #fffaf0;
   border-radius: 48% 48% 4px 4px;
 }
-
 .story-copy {
   font-size: 22px;
   line-height: 1.7;
@@ -331,6 +332,7 @@ img {
 }
 
 .gallery-item img {
+  display: block;
   width: 100%;
   height: 250px;
   object-fit: cover;
@@ -339,7 +341,7 @@ img {
 }
 
 .gallery-item:active {
-  transform: scale(.96);
+  transform: scale(.98);
 }
 
 .gallery-item:nth-child(1) {
@@ -348,13 +350,16 @@ img {
 
 .gallery-item:nth-child(1) img {
   height: 270px;
-  object-fit: contain;
   border-radius: 48% 48% 5px 5px;
 }
 
 .gallery-item:nth-child(2) {
   border-radius: 12px;
   transform: rotate(2deg);
+}
+
+.gallery-item:nth-child(2) img {
+  border-radius: 7px;
 }
 
 .gallery-item:nth-child(3) {
@@ -364,7 +369,6 @@ img {
 .gallery-item:nth-child(3) img {
   height: 250px;
   border-radius: 50%;
-  object-fit: cover;
 }
 
 .gallery-item:nth-child(4) {
@@ -373,7 +377,6 @@ img {
 
 .gallery-item:nth-child(4) img {
   height: 270px;
-  object-fit: contain;
   border-radius: 48% 48% 5px 5px;
 }
 
@@ -384,7 +387,6 @@ img {
 
 .gallery-item:nth-child(5) img {
   height: 270px;
-  object-fit: contain;
   border-radius: 8px 8px 45% 45%;
 }
 
@@ -394,7 +396,6 @@ img {
 
 .gallery-item:nth-child(6) img {
   height: 270px;
-  object-fit: contain;
   border-radius: 48% 48% 5px 5px;
 }
 
@@ -582,8 +583,7 @@ footer .script {
     transform: translate3d(calc(var(--drift) * -0.45), 110vh, 0) rotate(360deg);
   }
 }
-
-/* MOBILE */
+  /* MOBILE RESPONSIVE DESIGN */
 @media(max-width:650px) {
   .nav {
     padding: 13px 4%;
@@ -643,6 +643,10 @@ footer .script {
     padding: 65px 17px;
   }
 
+  .welcome-card {
+    padding: 30px 18px;
+  }
+
   .welcome-card h2 {
     font-size: 58px;
   }
@@ -688,6 +692,10 @@ footer .script {
     height: 190px;
   }
 
+  .gallery-caption {
+    font-size: 16px;
+  }
+
   .time-box {
     width: 75px;
     padding: 13px 5px;
@@ -696,10 +704,25 @@ footer .script {
   .time-box strong {
     font-size: 25px;
   }
+
+  .event-card h2 {
+    font-size: 48px;
+  }
+
+  .event-detail {
+    font-size: 19px;
+  }
+
+  .signature {
+    padding: 15px 30px;
+  }
 }
 
+/* REDUCED MOTION ACCESSIBILITY */
 @media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
@@ -713,7 +736,7 @@ footer .script {
 <!-- FALLING PETALS LAYER -->
 <div id="petal-layer" aria-hidden="true"></div>
 
-<!-- NAVIGATION: EACH LINK SCROLLS TO ITS SECTION -->
+<!-- NAVIGATION -->
 <nav class="nav">
   <a href="#home" class="nav-logo">M &amp; N ♡</a>
 
@@ -727,12 +750,14 @@ footer .script {
 
 <!-- HOME -->
 <header class="hero" id="home">
+
   <div class="portrait reveal">
     <img src="naja-1.jpg" alt="Naja">
   </div>
 
   <div class="hero-center reveal">
     <p class="eyebrow">TOGETHER WITH LOVE</p>
+
     <div class="ornament">♡</div>
 
     <h1 class="script hero-names">
@@ -741,25 +766,36 @@ footer .script {
     </h1>
 
     <p class="eyebrow">OUR NIKAH</p>
+
     <div class="ornament">❀</div>
+
     <p class="hero-date">27 · 12 · 2026</p>
 
-    <a class="hero-button" href="#welcome">Discover Our Story ♡</a>
+    <a class="hero-button" href="#welcome">
+      Discover Our Story ♡
+    </a>
   </div>
 
   <div class="portrait reveal">
     <img src="mihad-1.jpg" alt="Mihad">
   </div>
+
 </header>
 
 <!-- WELCOME -->
 <section class="section welcome" id="welcome">
   <div class="container">
+
     <div class="welcome-card reveal">
+
       <div class="ornament">❀ ♡ ❀</div>
+
       <p class="eyebrow">A LITTLE MESSAGE FOR YOU</p>
+
       <h2 class="script">Welcome</h2>
+
       <p class="eyebrow">TO OUR WEDDING WEBSITE</p>
+
       <div class="ornament">♡</div>
 
       <p class="welcome-message">
@@ -775,30 +811,46 @@ footer .script {
       </p>
 
       <div class="ornament">🌸</div>
-      <p class="script" style="font-size:43px">With love, Mihad &amp; Naja</p>
+
+      <p class="script" style="font-size:43px">
+        With love, Mihad &amp; Naja
+      </p>
+
     </div>
   </div>
 </section>
 
-<!-- STORY -->
+<!-- OUR STORY -->
 <section class="section story" id="story">
   <div class="container story-grid">
+
     <div class="reveal">
       <div class="story-photo-frame">
-        <img class="story-image" src="couple-1.jpg" alt="Mihad and Naja together">
+        <img
+          class="story-image"
+          src="couple-1.JPG"
+          alt="Mihad and Naja together">
       </div>
     </div>
 
     <div class="story-copy reveal">
+
       <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
       <h2 class="script">Our Story</h2>
+
       <p>
         Two lives, two journeys, and a beautiful new beginning.
         We are excited to share this special moment with
         everyone who has been a part of our lives.
       </p>
+
       <div class="ornament">♡</div>
-      <p class="script" style="font-size:36px">Together, always.</p>
+
+      <p class="script" style="font-size:36px">
+        Together, always.
+      </p>
+
     </div>
   </div>
 </section>
@@ -806,14 +858,21 @@ footer .script {
 <!-- GALLERY -->
 <section class="section gallery-section" id="gallery">
   <div class="container">
+
     <div class="heading reveal">
+
       <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+
       <h2 class="script">Our Beautiful Moments</h2>
+
       <div class="ornament">❀ ♡ ❀</div>
+
       <p>EVERY PICTURE TELLS A STORY</p>
+
     </div>
 
     <div class="gallery">
+
       <div class="gallery-item reveal">
         <img src="naja-1.jpg" alt="Naja portrait">
         <p class="gallery-caption">A beautiful smile</p>
@@ -825,12 +884,12 @@ footer .script {
       </div>
 
       <div class="gallery-item reveal">
-        <img src="couple-1.jpg" alt="Together">
+        <img src="couple-1.JPG" alt="Together">
         <p class="gallery-caption">Together ♡</p>
       </div>
 
       <div class="gallery-item reveal">
-        <img src="couple-2.JPG" alt="Together">
+        <img src="couple-2.jpg" alt="Together">
         <p class="gallery-caption">A lovely memory</p>
       </div>
 
@@ -843,10 +902,10 @@ footer .script {
         <img src="selfie.JPG" alt="Couple photograph">
         <p class="gallery-caption">Forever memories</p>
       </div>
+
     </div>
   </div>
 </section>
-
 <!-- COUNTDOWN -->
 <section class="section countdown">
   <div class="container reveal">
@@ -932,33 +991,40 @@ footer .script {
 </footer>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="backgroundMusic" src="music.mp3" loop preload="auto" playsinline></audio>
+<audio id="backgroundMusic" src="music.mp3" loop preload="auto"></audio>
+
 <script>
-// COUNTDOWN — India time
+// COUNTDOWN — INDIA TIME
 const weddingDate = new Date("2026-12-27T00:00:00+05:30").getTime();
 
 function updateCountdown() {
   const distance = weddingDate - Date.now();
-  const ids = ["days", "hours", "minutes", "seconds"];
 
   if (distance <= 0) {
-    ids.forEach(id => {
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "0";
     });
     return;
   }
 
-  document.getElementById("days").textContent = Math.floor(distance / 86400000);
-  document.getElementById("hours").textContent = Math.floor(distance / 3600000) % 24;
-  document.getElementById("minutes").textContent = Math.floor(distance / 60000) % 60;
-  document.getElementById("seconds").textContent = Math.floor(distance / 1000) % 60;
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(distance / 3600000) % 24;
+
+  document.getElementById("minutes").textContent =
+    Math.floor(distance / 60000) % 60;
+
+  document.getElementById("seconds").textContent =
+    Math.floor(distance / 1000) % 60;
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
-// CLICKABLE NAVIGATION
+// NAVIGATION
 const navLinks = document.querySelectorAll(".nav-links a");
 
 navLinks.forEach(link => {
@@ -969,7 +1035,7 @@ navLinks.forEach(link => {
 });
 
 
-// UPDATE ACTIVE NAVIGATION WHILE SCROLLING
+// ACTIVE NAVIGATION WHILE SCROLLING
 const navSections = ["home", "story", "gallery", "events"]
   .map(id => document.getElementById(id));
 
@@ -989,7 +1055,7 @@ if ("IntersectionObserver" in window) {
 
   navSections.forEach(section => sectionObserver.observe(section));
 
-  // SCROLL REVEAL ANIMATIONS
+  // SCROLL REVEAL
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1011,43 +1077,39 @@ if ("IntersectionObserver" in window) {
 
 // BACKGROUND MUSIC
 const music = document.getElementById("backgroundMusic");
-let musicStarted = false;
 
-async function startWeddingMusic() {
-  if (musicStarted) return;
+music.volume = 0.7;
 
-  try {
-    await music.play();
-    musicStarted = true;
-  } catch (error) {
-    // Mobile browsers may block autoplay until the visitor interacts.
-  }
-}
-
-// Try autoplay. If blocked, the first visitor interaction starts music.
-startWeddingMusic();
-document.addEventListener("pointerdown", startWeddingMusic, { once: true });
-document.addEventListener("keydown", startWeddingMusic, { once: true });
+// Try to start music automatically.
+music.play().catch(() => {
+  // Some browsers, especially iPhone Safari,
+  // block music autoplay until the visitor interacts.
+});
 
 
-// FLOATING TOUCH EFFECTS
+// TOUCH DECORATIONS
 const decorations = ["♡", "✿", "❀", "✧", "♥"];
 let lastParticle = 0;
 
 function createTouchEffect(x, y) {
   const now = Date.now();
+
   if (now - lastParticle < 90) return;
   lastParticle = now;
 
   const particle = document.createElement("span");
   particle.className = "touch-particle";
-  particle.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+  particle.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
   particle.style.left = x + "px";
   particle.style.top = y + "px";
   particle.style.fontSize = (18 + Math.random() * 18) + "px";
-  particle.style.color = Math.random() > 0.5 ? "#e9aaa8" : "#899579";
+  particle.style.color =
+    Math.random() > 0.5 ? "#e9aaa8" : "#899579";
 
   document.body.appendChild(particle);
+
   setTimeout(() => particle.remove(), 1500);
 }
 
@@ -1059,23 +1121,40 @@ document.addEventListener("pointerdown", event => {
 // FALLING FLOWER PETALS
 const petalLayer = document.getElementById("petal-layer");
 const petalSymbols = ["✿", "❀", "✾", "❁"];
-const petalColors = ["#e9aaa8", "#f1c9c2", "#d9b8a6", "#c8cdae"];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const petalColors = [
+  "#e9aaa8",
+  "#f1c9c2",
+  "#d9b8a6",
+  "#c8cdae"
+];
+
+const reducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function createFallingPetal() {
   if (reducedMotion || document.hidden) return;
 
   const petal = document.createElement("span");
   petal.className = "falling-petal";
-  petal.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+
+  petal.textContent =
+    petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+
   petal.style.setProperty("--left", Math.random() * 100 + "vw");
   petal.style.setProperty("--size", (13 + Math.random() * 13) + "px");
   petal.style.setProperty("--duration", (8 + Math.random() * 7) + "s");
   petal.style.setProperty("--drift", (Math.random() * 150 - 75) + "px");
-  petal.style.setProperty("--petal-color", petalColors[Math.floor(Math.random() * petalColors.length)]);
+
+  petal.style.setProperty(
+    "--petal-color",
+    petalColors[Math.floor(Math.random() * petalColors.length)]
+  );
 
   petalLayer.appendChild(petal);
-  petal.addEventListener("animationend", () => petal.remove(), { once: true });
+
+  petal.addEventListener("animationend", () => {
+    petal.remove();
+  }, { once: true });
 }
 
 if (!reducedMotion) {
@@ -1084,29 +1163,24 @@ if (!reducedMotion) {
 }
 
 
-// GENTLE AUTOMATIC PAGE MOVEMENT
-// Starts after a short pause, pauses when a visitor interacts,
-// and stops automatically at the bottom of the page.
-let autoScrollPausedUntil = Date.now() + 5000;
+// CONTINUOUS AUTOMATIC SCROLLING
+// This does not pause when someone touches the screen.
 let lastAutoScrollTime = 0;
-const autoScrollSpeed = 0.22;
-
-function pauseAutoScroll() {
-  autoScrollPausedUntil = Date.now() + 9000;
-}
-
-["pointerdown", "touchstart", "wheel", "keydown"].forEach(eventName => {
-  window.addEventListener(eventName, pauseAutoScroll, { passive: true });
-});
+const autoScrollSpeed = 0.16;
 
 function gentleAutoScroll(timestamp) {
-  if (!reducedMotion && !document.hidden && timestamp - lastAutoScrollTime > 16) {
+  if (
+    !reducedMotion &&
+    !document.hidden &&
+    timestamp - lastAutoScrollTime > 16
+  ) {
     lastAutoScrollTime = timestamp;
 
     const atBottom =
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 3;
 
-    if (!atBottom && Date.now() > autoScrollPausedUntil) {
+    if (!atBottom) {
       window.scrollBy(0, autoScrollSpeed);
     }
   }
