@@ -1,1 +1,1110 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf6ef">
+
+<title>Mihad & Naja | Wedding Celebration</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #faf6ef;
+  --white: #fffdf9;
+  --sage: #899579;
+  --dark: #46533d;
+  --pink: #e9aaa8;
+  --gold: #c6a76e;
+  --ink: #454b3b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 75px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: var(--sage);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.section {
+  padding: 85px 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  width: min(100%, 1000px);
+  margin: auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  font-size: clamp(45px, 9vw, 70px);
+}
+
+.heading p {
+  letter-spacing: 3px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.ornament {
+  color: var(--pink);
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+/* NAVIGATION */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 5%;
+  background: rgba(250,246,239,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e4dccd;
+}
+
+.nav-logo {
+  font: 30px 'Great Vibes', cursive;
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 28px);
+}
+
+.nav-links a {
+  font-size: 15px;
+  transition: .3s;
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #d58d8d;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--pink);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 70px 5%;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse at top, #fffdf9, transparent 75%),
+    var(--cream);
+}
+
+.hero::before,
+.hero::after {
+  content: "❀";
+  position: absolute;
+  color: var(--pink);
+  opacity: .5;
+  font-size: 90px;
+  pointer-events: none;
+}
+
+.hero::before {
+  top: 10px;
+  left: 10px;
+}
+
+.hero::after {
+  bottom: 10px;
+  right: 10px;
+}
+
+.portrait {
+  width: 100%;
+  max-width: 260px;
+  margin: auto;
+  position: relative;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+
+.portrait img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid white;
+  box-shadow: 0 12px 35px #645c4730;
+}
+
+.hero-center {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-names {
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.12;
+  margin: 20px 0;
+}
+
+.ampersand {
+  color: var(--pink);
+}
+
+.hero-date {
+  font-size: 19px;
+  letter-spacing: 4px;
+  margin: 18px 0;
+}
+
+.hero-button,
+.map-button {
+  display: inline-block;
+  background: var(--sage);
+  color: white;
+  border-radius: 40px;
+  padding: 13px 25px;
+  margin-top: 15px;
+  transition: .3s;
+}
+
+.hero-button:active,
+.map-button:active {
+  transform: scale(.94);
+}
+
+/* WELCOME */
+
+.welcome {
+  background: var(--white);
+  text-align: center;
+}
+
+.welcome-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 40px 25px;
+  border: 1px solid #ded3bf;
+  outline: 1px solid #ded3bf;
+  outline-offset: 7px;
+}
+
+.welcome-card h2 {
+  font-size: 75px;
+}
+
+.welcome-message {
+  max-width: 580px;
+  margin: 22px auto;
+  font-size: 22px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* OUR STORY */
+
+.story {
+  background: var(--sage);
+  color: white;
+}
+
+.story .script {
+  color: #fff5e9;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.story-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border: 8px solid #fffaf0;
+  border-radius: 48% 48% 8px 8px;
+}
+
+.story-copy {
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.story-copy h2 {
+  font-size: 65px;
+  margin-bottom: 18px;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  background: var(--cream);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 18px;
+  align-items: center;
+}
+
+.gallery-item {
+  padding: 8px;
+  background: white;
+  box-shadow: 0 8px 22px #665b4520;
+  transition: transform .4s;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gallery-item:active {
+  transform: scale(.96);
+}
+
+.gallery-item:nth-child(1) {
+  border-radius: 48% 48% 12px 12px;
+}
+
+.gallery-item:nth-child(2) {
+  border-radius: 12px;
+  transform: rotate(2deg);
+}
+
+.gallery-item:nth-child(3) {
+  border-radius: 50%;
+}
+
+.gallery-item:nth-child(3) img {
+  border-radius: 50%;
+}
+
+.gallery-item:nth-child(4) {
+  border-radius: 50% 50% 10px 10px;
+}
+
+.gallery-item:nth-child(5) {
+  border-radius: 12px 12px 45% 45%;
+  transform: rotate(-2deg);
+}
+
+.gallery-item:nth-child(6) {
+  border-radius: 50% 50% 12px 12px;
+}
+
+.gallery-caption {
+  text-align: center;
+  padding: 12px 3px 5px;
+  font-style: italic;
+  font-size: 18px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  background: var(--dark);
+  color: #fff9ed;
+  text-align: center;
+}
+
+.countdown .script {
+  color: #f5e5ce;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.time-box {
+  width: 100px;
+  background: #fff9ed;
+  color: var(--dark);
+  padding: 18px 8px;
+  border-radius: 18px;
+}
+
+.time-box strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.time-box span {
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* NIKAH DETAILS */
+
+.events {
+  background: var(--white);
+  text-align: center;
+}
+
+.event-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 20px;
+  border: 1px solid #d9c8a7;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.event-card h2 {
+  font-size: 60px;
+}
+
+.event-detail {
+  margin: 20px 0;
+  font-size: 22px;
+  line-height: 1.8;
+}
+
+/* FINAL MESSAGE */
+
+.final-section {
+  background: #e9e8da;
+  text-align: center;
+}
+
+.final-section h2 {
+  font-size: clamp(55px, 10vw, 80px);
+}
+
+.final-message {
+  font-size: 22px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.signature {
+  display: inline-block;
+  background: var(--sage);
+  color: white;
+  border-radius: 50px;
+  padding: 16px 45px;
+  margin-top: 25px;
+}
+
+.signature .script {
+  color: white;
+  font-size: 40px;
+}
+
+footer {
+  text-align: center;
+  background: var(--dark);
+  color: #fff8eb;
+  padding: 30px 15px;
+}
+
+footer .script {
+  color: white;
+  font-size: 42px;
+}
+
+/* TOUCH EFFECTS */
+
+.touch-particle {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  animation: rise 1.5s ease-out forwards;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110px) scale(1.5) rotate(45deg);
+  }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+  .nav {
+    padding: 13px 4%;
+  }
+
+  .nav-logo {
+    font-size: 25px;
+  }
+
+  .nav-links {
+    gap: 11px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 570px;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 5px;
+    padding: 65px 9px;
+  }
+
+  .portrait {
+    max-width: 125px;
+  }
+
+  .portrait::before {
+    inset: -5px;
+  }
+
+  .portrait img {
+    border-width: 4px;
+  }
+
+  .hero-names {
+    font-size: clamp(39px, 10vw, 58px);
+  }
+
+  .hero-center .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-date {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .hero-button {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+
+  .section {
+    padding: 65px 17px;
+  }
+
+  .welcome-card h2 {
+    font-size: 58px;
+  }
+
+  .welcome-message {
+    font-size: 18px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .story-image {
+    max-width: 330px;
+    margin: auto;
+  }
+
+  .story-copy {
+    text-align: center;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+
+  .gallery-item img {
+    height: 190px;
+  }
+
+  .time-box {
+    width: 75px;
+    padding: 13px 5px;
+  }
+
+  .time-box strong {
+    font-size: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION: EACH LINK SCROLLS TO ITS SECTION -->
+
+<nav class="nav">
+  <a href="#home" class="nav-logo">M & N ♡</a>
+
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#story">Story</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#events">Nikah</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<header class="hero" id="home">
+
+  <div class="portrait reveal">
+    <img src="naja-1.jpg" alt="Naja">
+  </div>
+
+  <div class="hero-center reveal">
+    <p class="eyebrow">TOGETHER WITH LOVE</p>
+
+    <div class="ornament">♡</div>
+
+    <h1 class="script hero-names">
+      Mihad<br>
+      <span class="ampersand">&</span> Naja
+    </h1>
+
+    <p class="eyebrow">OUR NIKAH</p>
+
+    <div class="ornament">❀</div>
+
+    <p class="hero-date">27 · 12 · 2026</p>
+
+    <a class="hero-button" href="#welcome">
+      Discover Our Story ♡
+    </a>
+  </div>
+
+  <div class="portrait reveal">
+    <img src="mihad-1.jpg" alt="Mihad">
+  </div>
+
+</header>
+
+<!-- WELCOME -->
+
+<section class="section welcome" id="welcome">
+  <div class="container">
+
+    <div class="welcome-card reveal">
+
+      <div class="ornament">❀ ♡ ❀</div>
+
+      <p class="eyebrow">A LITTLE MESSAGE FOR YOU</p>
+
+      <h2 class="script">Welcome</h2>
+
+      <p class="eyebrow">TO OUR WEDDING WEBSITE</p>
+
+      <div class="ornament">♡</div>
+
+      <p class="welcome-message">
+        We are so happy to have you here!
+        This is our little space to share our Nikah journey,
+        our story, and the joy of this special chapter in our lives.
+      </p>
+
+      <p class="welcome-message">
+        Thank you for being a part of our happiness
+        and for your love, prayers and blessings.
+        We cannot wait to celebrate this beautiful occasion with you!
+      </p>
+
+      <div class="ornament">🌸</div>
+
+      <p class="script" style="font-size:43px">
+        With love, Mihad & Naja
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+
+<section class="section story" id="story">
+  <div class="container story-grid">
+
+    <div class="reveal">
+      <img class="story-image"
+           src="couple-1.jpg"
+           alt="Mihad and Naja together">
+    </div>
+
+    <div class="story-copy reveal">
+
+      <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+
+      <h2 class="script">Our Story</h2>
+
+      <p>
+        Two lives, two journeys, and a beautiful new beginning.
+        We are excited to share this special moment with
+        everyone who has been a part of our lives.
+      </p>
+
+      <div class="ornament">♡</div>
+
+      <p class="script" style="font-size:36px">
+        Together, always.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section gallery-section" id="gallery">
+  <div class="container">
+
+    <div class="heading reveal">
+
+      <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+
+      <h2 class="script">Our Beautiful Moments</h2>
+
+      <div class="ornament">❀ ♡ ❀</div>
+
+      <p>EVERY PICTURE TELLS A STORY</p>
+
+    </div>
+
+    <div class="gallery">
+
+      <div class="gallery-item reveal">
+        <img src="naja-1.jpg" alt="Naja portrait">
+        <p class="gallery-caption">A beautiful smile</p>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="mihad-1.jpg" alt="Mihad portrait">
+        <p class="gallery-caption">A special moment</p>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="couple-1.jpg" alt="Together">
+        <p class="gallery-caption">Together ♡</p>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="couple-2.jpg" alt="Together">
+        <p class="gallery-caption">A lovely memory</p>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="hands.jpg" alt="Hands together">
+        <p class="gallery-caption">Hand in hand</p>
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="selfie.jpg" alt="Couple photograph">
+        <p class="gallery-caption">Forever memories</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+
+<section class="section countdown">
+  <div class="container reveal">
+
+    <p class="eyebrow">OUR SPECIAL DAY</p>
+
+    <h2 class="script" style="font-size:60px">
+      The Wait Is Almost Over
+    </h2>
+
+    <div class="ornament">♡</div>
+
+    <div class="timer">
+
+      <div class="time-box">
+        <strong id="days">0</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">0</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">0</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">0</strong>
+        <span>SECONDS</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NIKAH -->
+
+<section class="section events" id="events">
+  <div class="container">
+
+    <div class="heading reveal">
+
+      <p class="eyebrow">SAVE OUR SPECIAL DATE</p>
+
+      <h2 class="script">Join Our Celebration</h2>
+
+      <div class="ornament">♡</div>
+
+    </div>
+
+    <div class="event-card reveal">
+
+      <p class="eyebrow">THE NIKAH CEREMONY</p>
+
+      <h2 class="script">Mihad & Naja</h2>
+
+      <div class="event-detail">
+        <p>27 December 2026</p>
+        <p>THALPPARAMANNA</p>
+        <p>KODUVALLY, KERALA</p>
+      </div>
+
+      <a class="map-button"
+         href="https://www.google.com/maps/search/?api=1&query=Thalpparaman​na+Koduvally+Kerala"
+         target="_blank"
+         rel="noopener">
+        View Location ↗
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section class="section final-section">
+  <div class="container reveal">
+
+    <div class="ornament">❀ ♡ ❀</div>
+
+    <h2 class="script">A Thousand Thanks</h2>
+
+    <p class="final-message">
+      Thank you for visiting our little corner of happiness.
+      Your presence, love and blessings mean more to us
+      than words can express.
+    </p>
+
+    <p class="eyebrow">WITH LOVE AND GRATITUDE</p>
+
+    <div class="signature">
+      <p class="eyebrow">FOREVER BEGINS HERE</p>
+      <p class="script">Mihad & Naja</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p class="script">Mihad & Naja ♡</p>
+  <p>27 · 12 · 2026</p>
+  <p style="margin-top:10px">Made with love</p>
+</footer>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic"
+       src="music.mp3"
+       loop
+       preload="auto"
+       playsinline>
+</audio>
+
+<script>
+
+// COUNTDOWN
+
+const weddingDate =
+  new Date("2026-12-27T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+
+  const distance = weddingDate - Date.now();
+
+  if (distance <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "0";
+    });
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor(distance / 3600000) % 24;
+
+  document.getElementById("minutes").textContent =
+    Math.floor(distance / 60000) % 60;
+
+  document.getElementById("seconds").textContent =
+    Math.floor(distance / 1000) % 60;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// CLICKABLE NAVIGATION
+
+const navLinks = document.querySelectorAll(".nav-links a");
+
+navLinks.forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.forEach(item => item.classList.remove("active"));
+
+    link.classList.add("active");
+
+  });
+
+});
+
+
+// UPDATE ACTIVE NAVIGATION WHILE SCROLLING
+
+const navSections = ["home", "story", "gallery", "events"]
+  .map(id => document.getElementById(id));
+
+const sectionObserver = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      navLinks.forEach(link => {
+
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+
+      });
+
+    }
+
+  });
+
+}, {
+  threshold: 0.35
+});
+
+navSections.forEach(section => {
+  sectionObserver.observe(section);
+});
+
+
+// SCROLL REVEAL ANIMATIONS
+
+const revealObserver = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+
+      revealObserver.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+
+// BACKGROUND MUSIC
+
+const music = document.getElementById("backgroundMusic");
+
+let musicStarted = false;
+
+async function startWeddingMusic() {
+
+  if (musicStarted) return;
+
+  try {
+
+    await music.play();
+
+    musicStarted = true;
+
+  } catch (error) {
+
+    // Browser may require another user interaction.
+
+  }
+
+}
+
+// Try autoplay. If blocked, first touch starts music.
+
+startWeddingMusic();
+
+document.addEventListener("pointerdown", startWeddingMusic);
+document.addEventListener("keydown", startWeddingMusic);
+
+
+// FLOATING TOUCH EFFECTS
+
+const decorations = ["♡", "✿", "❀", "✧", "♥"];
+
+let lastParticle = 0;
+
+function createTouchEffect(x, y) {
+
+  const now = Date.now();
+
+  if (now - lastParticle < 90) return;
+
+  lastParticle = now;
+
+  const particle = document.createElement("span");
+
+  particle.className = "touch-particle";
+
+  particle.textContent =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  particle.style.left = x + "px";
+  particle.style.top = y + "px";
+
+  particle.style.fontSize =
+    (18 + Math.random() * 18) + "px";
+
+  particle.style.color =
+    Math.random() > .5 ? "#e9aaa8" : "#899579";
+
+  document.body.appendChild(particle);
+
+  setTimeout(() => particle.remove(), 1500);
+
+}
+
+document.addEventListener("pointerdown", event => {
+
+  createTouchEffect(event.clientX, event.clientY);
+
+});
+
+</script>
+
+</body>
+</html>
+
